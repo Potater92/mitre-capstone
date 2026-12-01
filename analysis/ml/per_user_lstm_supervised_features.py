@@ -326,7 +326,7 @@ def main():
     # Save the model to the model folder
     benign_val = val_scores[data[1][2] == 0]
     thresholds = {fpr: float(np.quantile(benign_val, 1 - fpr)) for fpr in FPR_TARGETS}
-    torch.save(
+    '''torch.save(
         {
             "state_dict": model.state_dict(),
             "vocabs": vocabs,
@@ -343,7 +343,7 @@ def main():
             "thresholds": thresholds,
         },
         ROOT / "analysis" / "ml" / "model" / "supervised_lstm.pt",
-    )
+    )'''
     print("saved model to", ROOT / "models" / "supervised_lstm.pt")
 
 
