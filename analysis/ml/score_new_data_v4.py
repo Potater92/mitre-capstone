@@ -1,9 +1,9 @@
 """Score new authentication data with a saved supervised LSTM bundle.
 
 Usage:
-    python score_new_data.py --data new_auth.csv --score-from 2225000
-    python score_new_data.py --model models/supervised_lstm.pt --data new_auth.csv \
-        --score-from 2225000 --fpr 0.001 --out scored_events.csv
+    python score_new_data_v4.py --data ../../data/auth_attack_final.csv --score-from 1123200 --out scored_events_v4.csv
+        we can change this later when running it on its own and pass through different files
+        the score from is when our test split starts
 
 Input CSV: same format as auth_attack_final.csv, i.e. LogOn events only, automated/machine accounts
 already removed. Required columns: time, src_user, src_comp, dst_comp, auth_type, logon_type.
