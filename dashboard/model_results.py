@@ -183,31 +183,70 @@ def render_model_results(selected_split):
         return
 
     # Dashboard summary metrics
-    a, b, c, d = st.columns(4)
+    total_events = int(summary["total_scored_events"])
+
+    def format_percentage(count, total):
+        return f"{count / total:.3%}" if total > 0 else "N/A"
+
+    a, b, c = st.columns(3)
 
     a.metric(
-        "Known Attack Detection Rate",
-        f"{recall:.1%}"
-        if np.isfinite(recall)
-        else "N/A",
+        "Total Test Events",
+        f"{total_events:,}",
     )
 
     b.metric(
-        "Known Attacks Detected",
-        f"{detected:,} / {total_known:,}",
+        "Known Attack Dectection Rate",
+        format_percentage(detected, total_known),
     )
 
     c.metric(
-        "Known Attacks Missed",
+        "Known Attacks vs Total Events",
+        format_percentage(total_known, total_events),
+    )
+
+    st.subheader("Detection Outcome Summary")
+
+    a, b, c, d = st.columns(4)
+
+    a.metric(
+        "True Positives (TP)",
+        f"{detected:,}",
+    )
+    a.caption(
+        f"{format_percentage(detected, total_known)} of known attacks"
+    )
+
+    b.metric(
+        "False Positives (FP)",
+        f"{unconfirmed:,}",
+    )
+    b.caption(
+        f"{format_percentage(unconfirmed, other_events)} of unmatched events"
+    )
+
+    c.metric(
+        "False Negatives (FN)",
         f"{missed:,}",
+    )
+    c.caption(
+        f"{format_percentage(missed, total_known)} of known attacks"
     )
 
     d.metric(
-        "Unconfirmed Alerts",
-        f"{unconfirmed:,}",
+        "True Negatives (TN)",
+        f"{not_flagged_other:,}",
+    )
+    d.caption(
+        f"{format_percentage(not_flagged_other, other_events)} of unmatched events"
     )
 
-    st.caption(f"Detection threshold: {threshold:.4f}")
+    st.caption(
+        "*FP and TN are based on avialable LANL labels. "
+        "Unmatched events are not independently verfied as benign"
+    )
+
+    st.caption(f"Detection threshold {threshold:.4f}")
 
     # Authentication behavior heatmap
     st.subheader(
