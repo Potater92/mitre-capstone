@@ -2,15 +2,31 @@ from pathlib import Path
 import json
 import streamlit as st
 from model_results import render_model_results
+from machine_results import render_machine_results
 
+LOGO = Path(__file__).resolve().parent / "assets" / "lateral_eye_logo.png"
 st.set_page_config(
-    page_title="MITRE Capstone",
-    page_icon="",
+    page_title="Lateral Eye",
+    page_icon=str(LOGO),
     layout="wide",
 )
 
-st.title("Mitre Capstone")
-st.write("AI-powered authentication threat detection")
+logo_col, title_col = st.columns([1, 7])
+with logo_col:
+    st.image(str(LOGO), width=180)
+with title_col:
+    st.title("Lateral Eye")
+    st.write("AI-powered authentication threat detection")
+model_names = {
+    "aaron": "ARGUS",
+    "v4": "LYNCEUS",
+}
+
+selected_model = st.selectbox(
+    "Select Detection Model",
+    ["aaron", "v4"],
+    format_func=lambda x: model_names[x],
+)
 
 # Read the saved LSTM testing summary instead of the large dataset
 SUMMARY_FILE = (
@@ -44,4 +60,5 @@ st.caption(
     "They are not necessarily verfied benign"
 )
 
-render_model_results(split) 
+render_model_results(split, selected_model) 
+render_machine_results(selected_model)

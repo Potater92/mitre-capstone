@@ -232,3 +232,10 @@ __pycache__/
 
 .DS_Store
 
+# Lateral Eye generated data
+/host_activity_hourly.csv
+/output/lstm_predictions_aaron*.csv
+/output/lstm_predictions_v4*.csv
+/output/scored_events*.csv
+/output/machine_aaron/
+/output/machine_v4/
