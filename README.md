@@ -718,21 +718,30 @@ mitre-capstone/
 ├── README.md
 └── requirements.txt
 ```
-
-
 ## Additional Development Branches
 
-Milestone 3 development is spread across multiple branches while the team continues testing and integration.
+Milestone 3 development is spread across multiple branches
+while the team continues testing and integration.
 
-- **`qa-testing`** — Automated QA tests, GitHub Actions, and the Streamlit dashboard showing LSTM detection results and an interactive authentication behavior heatmap.
+- **`qa-testing`** — Automated QA tests, GitHub Actions,
+  and the Lateral Eye Streamlit dashboard, including
+  authentication detection results, behavioral heatmaps,
+  flagged user activity, and machine-level analysis.
 
-- **`supervised`** — Aaron's supervised LSTM development, authentication behavior features, and saved trained model.
+- **`supervised`** — Aaron's supervised LSTM model (Argus),
+  authentication behavior features, and saved trained model.
 
-- **`supervised-v4`** — Improved supervised LSTM (V4), including 11 behavioral features, separate authentication-field embeddings, model testing, data-leakage checks, and comparison scripts.
+- **`supervised-v4`** — Improved supervised LSTM model
+  (Lynceus), including 11 behavioral features, separate
+  authentication-field embeddings, model testing,
+  data-leakage checks, and comparison scripts.
 
-- **`model-comparison`** — Streamlit dashboard comparing Aaron's model against V4, including detection performance, additional alerts, and model findings.
+- **`model-comparison`** — Streamlit dashboard comparing
+  Argus and Lynceus, including detection performance,
+  additional alerts, and model findings.
 
-These branches contain ongoing development that has not yet been fully integrated into main.
+These branches support ongoing development, testing,
+and integration into `main`.
 
 ## Known Limitations
 
