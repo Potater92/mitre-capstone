@@ -1,36 +1,32 @@
 
 """Turn scored events into machine-level CSV tables for the dashboard.
 
-How to run:
-    python machine_scores.py --events scored_events_v4.csv --model model/supervised_lstm_v4.pt --activity ../../data/host_activity_hourly.csv --out-dir export            
+How to run::
 
-Inputs
-    --events    scored_events.csv from score_new_data.py
-                Required columns: time, src_user, src_comp, dst_comp, score
-    --model     Saved PyTorch model bundle, used to read alert thresholds
-    --activity  OPTIONAL host_activity_hourly.csv from host_activity_counts.py
+    python machine_scores.py --events scored_events_v4.csv --model model/supervised_lstm_v4.pt --activity ../../data/host_activity_hourly.csv --out-dir export
 
-Outputs (in --out-dir)
-    machine_hourly.csv   One row per machine per hour
-    machine_summary.csv  One row per machine that had at least one alert
-    run_info.csv         Thresholds, tier definitions, parameters, time ranges,
-                         and caveats
+Inputs:
+
+- ``--events``: ``scored_events.csv`` from ``score_new_data_features.py`` or
+  ``score_new_data_v4.py``. Required columns: ``time``, ``src_user``,
+  ``src_comp``, ``dst_comp``, ``score``.
+- ``--model``: saved PyTorch model bundle, used to read alert thresholds.
+- ``--activity``: optional ``host_activity_hourly.csv`` from
+  ``host_activity_counts.py``.
+
+Outputs (in ``--out-dir``):
+
+- ``machine_hourly.csv``: one row per machine per hour.
+- ``machine_summary.csv``: one row per machine that had at least one alert.
+- ``run_info.csv``: thresholds, tier definitions, parameters, time ranges,
+  and caveats.
 
 Both confidences are heuristics, not calibrated probabilities:
 
-  * compromise_tier:
-      0-3 = event score below / above the model's thresholds for
-      1e-2, 1e-3, 1e-4 false positive rates.
-
-  * p_functioning:
-      Poisson lower-tail probability of this machine's logon activity
-      against its own median hour-of-day baseline.
-
-Usage
-    python machine_scores.py --events scored_events.csv
-        --model models/supervised_lstm.pt
-        --activity host_activity_hourly.csv
-        --out-dir exports
+- ``compromise_tier``: 0-3, based on whether the event score is below or above
+  the model's thresholds for 1e-2, 1e-3, and 1e-4 false positive rates.
+- ``p_functioning``: Poisson lower-tail probability of this machine's logon
+  activity against its own median hour-of-day baseline.
 """
 
 import argparse

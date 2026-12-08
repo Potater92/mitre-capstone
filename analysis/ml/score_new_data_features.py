@@ -1,21 +1,26 @@
 """Score new authentication data with a saved supervised LSTM bundle.
 
-Usage:
+Usage::
+
     python score_new_data_features.py --data ../../data/auth_attack_final.csv --score-from 1123200 --out scored_events_features.csv
-            we can change this later when running it on its own and pass through different files
-            the score from is when our test split starts
 
-Input CSV: same format as auth_attack_final.csv, i.e. LogOn events only, automated/machine accounts
-already removed. Required columns: time, src_user, src_comp, dst_comp, auth_type, logon_type.
-A `label` column is optional; if present, recall / false alerts are reported too.
-`split` is ignored.
+The input file and output name can be changed when running this script on its
+own. ``--score-from`` is the time (in seconds) where the test split starts.
 
-Include some history BEFORE --score-from (a few days is plenty). That history feeds the per-user
-features (new destination, events in the last hour, ...) and the LSTM window, but only events with
-time >= --score-from are scored and reported.
+Input CSV: same format as ``auth_attack_final.csv``, i.e. LogOn events only, with
+automated/machine accounts already removed. Required columns: ``time``,
+``src_user``, ``src_comp``, ``dst_comp``, ``auth_type``, ``logon_type``. A
+``label`` column is optional; if present, recall and false alerts are reported
+too. ``split`` is ignored.
 
-Keep this file in the same folder as per_user_lstm_supervised.py, which defines the model and
-preprocessing and must be the same version used for training.
+Include some history before ``--score-from`` (a few days is plenty). That history
+feeds the per-user features (new destination, events in the last hour, ...) and
+the LSTM window, but only events with ``time >= --score-from`` are scored and
+reported.
+
+Keep this file in the same folder as ``per_user_lstm_supervised_features.py``,
+which defines the model and preprocessing and must be the same version used for
+training.
 """
 import argparse
 import inspect
@@ -72,10 +77,13 @@ def load_new_data(path):
 
 
 def score(df, model, ckpt, score_from=None):
-    """Returns a dataframe of scored events (time >= score_from) with a `score` column.
-    Works with both make_windows styles:
-      - make_windows(df, vocabs)                -> one sample per row (original version)
-      - make_windows(df, vocabs, target_split)  -> only rows whose `split` == target_split (v4)
+    """Return a dataframe of scored events (``time >= score_from``) with a ``score`` column.
+
+    Works with both ``make_windows`` styles:
+
+    - ``make_windows(df, vocabs)``: one sample per row (original version)
+    - ``make_windows(df, vocabs, target_split)``: only rows whose ``split`` equals
+      ``target_split`` (v4)
     """
     keep = np.ones(len(df), bool) if score_from is None else df[m.COL_TIME].to_numpy() >= score_from
     if not keep.any():

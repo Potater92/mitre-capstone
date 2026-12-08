@@ -1,14 +1,19 @@
-"""Stream the full LANL auth.txt.gz and keep ONLY hourly per-machine logon counts.
+"""Stream the full LANL ``auth.txt.gz`` and keep only hourly per-machine logon counts.
 
-Nothing is uncompressed to disk and nothing is sampled: every user, including machine accounts
-(names ending in '$'), is counted. Output is a few hundred MB at most (usually much smaller),
-instead of the ~78 GB raw file.
+Nothing is uncompressed to disk and nothing is sampled: every user, including
+machine accounts (names ending in ``$``), is counted. The output is a few hundred
+MB at most (usually much smaller), instead of the ~78 GB raw file.
 
-Output columns: hour, machine, role, logons
-    hour    = time // 3600 (hours since the start of the dataset)
-    role    = 'dst' (logons TO the machine) or 'src' (logons originating FROM the machine)
-Only hours/machines with at least one logon are written; missing rows mean zero, so reindex
-before using the counts (see the usage notes in the chat).
+Output columns:
+
+- ``hour``: ``time // 3600`` (hours since the start of the dataset)
+- ``machine``: the machine name
+- ``role``: ``dst`` (logons to the machine) or ``src`` (logons originating
+  from the machine)
+- ``logons``: number of logons in that hour
+
+Only hours and machines with at least one logon are written. Missing rows mean
+zero, so reindex before using the counts.
 """
 import gzip
 from collections import defaultdict

@@ -1,26 +1,31 @@
-
 """
-Runs the data preparation, scoring, and machine scoring scripts
+Runs the full pipeline: data preparation, scoring, and machine scoring
 for both ARGUS and LYNCEUS, then launches the dashboard.
 
 Pipeline:
-    1. prepare_data.py
-    2. host_activity_counts.py (optional)
-    3. Score ARGUS
-    4. Generate ARGUS machine tables + export dashboard predictions
-    5. Score LYNCEUS
-    6. Generate LYNCEUS machine tables + export dashboard predictions
-    7. Launch dashboard
 
-Dashboard files go to <project>/output (see --dashboard-dir):
-    output/lstm_predictions_{aaron,v4}.csv  and  _summary.json
-    output/machine_{aaron,v4}/  (machine_summary.csv, machine_hourly.csv, run_info.csv)
---out-dir only holds working files (cleaned CSV, per-model scored events).
+1. :mod:`data.prepare_data`
+2. :mod:`data.host_activity_counts` (optional)
+3. :mod:`analysis.ml.score_new_data_features` (ARGUS)
+4. :mod:`analysis.ml.machine_scores` and :mod:`dashboard.export_predictions`
+5. :mod:`analysis.ml.score_new_data_v4` (LYNCEUS)
+6. :mod:`analysis.ml.machine_scores` and :mod:`dashboard.export_predictions`
+7. Launch the dashboard (``dashboard/app.py``)
 
-Example:
+Dashboard files go to ``<project>/output`` (see ``--dashboard-dir``):
+
+- ``output/lstm_predictions_{aaron,v4}.csv`` and ``_summary.json``
+- ``output/machine_{aaron,v4}/`` (``machine_summary.csv``,
+  ``machine_hourly.csv``, ``run_info.csv``)
+
+``--out-dir`` only holds working files (cleaned CSV, per-model scored events).
+
+Example::
+
     python run_pipeline.py --input data/auth_attack_final.csv --argus-model analysis/ml/model/supervised_lstm.pt --lynceus-model analysis/ml/model/supervised_lstm_v4.pt --score-from 1123200 --out-dir analysis/ml/export
 
-Example with skipped steps:
+Example with skipped steps::
+
     python run_pipeline.py --input data/auth_attack_final.csv --already-prepared --argus-model analysis/ml/model/supervised_lstm.pt --lynceus-model analysis/ml/model/supervised_lstm_v4.pt --score-from 1123200 --activity data/host_activity_hourly.csv --out-dir analysis/ml/export
 """
 
