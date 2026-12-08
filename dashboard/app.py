@@ -28,11 +28,11 @@ selected_model = st.selectbox(
     format_func=lambda x: model_names[x],
 )
 
-# Read the saved LSTM testing summary instead of the large dataset
+# Read the saved LSTM testing summary instead of the large dataset (one per model)
 SUMMARY_FILE = (
     Path(__file__).resolve().parents[1]
     / "output"
-    / "lstm_predictions_test_summary.json"
+    / f"lstm_predictions_{selected_model}_summary.json"
 )
 
 if not SUMMARY_FILE.exists():
@@ -56,8 +56,8 @@ col2.metric("Known Red-Team Events", f"{known_attacks:,}")
 col3.metric("No Known Attack Match", f"{other_events:,}")
 
 st.caption(
-    "Other evetns have no known red-team match. "
-    "They are not necessarily verfied benign"
+    "Other events have no known red-team match. "
+    "They are not necessarily verified benign"
 )
 
 render_model_results(split, selected_model) 

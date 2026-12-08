@@ -99,8 +99,8 @@ def render_model_results(selected_split, model="aaron"):
     if not PRED_FILE.exists() or not META_FILE.exists():
         st.info(
             "Predictions have not been exported yet. "
-            "Run `python dashboard/export_predictions.py` "
-            "to generate the model results."
+            "Run `run_pipeline.py` (it scores both models and "
+            "exports these files) to generate the model results."
         )
         return
 
@@ -203,7 +203,7 @@ def render_model_results(selected_split, model="aaron"):
     )
 
     b.metric(
-        "Known Attack Dectection Rate",
+        "Known Attack Detection Rate",
         format_percentage(detected, total_known),
     )
 
@@ -249,8 +249,8 @@ def render_model_results(selected_split, model="aaron"):
     )
 
     st.caption(
-        "*FP and TN are based on avialable LANL labels. "
-        "Unmatched events are not independently verfied as benign"
+        "*FP and TN are based on available LANL labels. "
+        "Unmatched events are not independently verified as benign"
     )
 
     st.caption(f"Detection threshold {threshold:.4f}")
@@ -398,7 +398,7 @@ def render_model_results(selected_split, model="aaron"):
     )
 
     c.metric(
-        ":color[Red-Team Users Dectected]{foreground='#00E676'}",
+        ":color[Red-Team Users Detected]{foreground='#00E676'}",
         f":color[{detected_known_users}/{known_users}]{{foreground='#00E676'}}"
     )
 
@@ -416,7 +416,7 @@ def render_model_results(selected_split, model="aaron"):
             .reset_index()
             .rename(columns={
                 "src_user": "User",
-                "Known_Attacks_Dectected": "Known Attack Detected",
+                "Known_Attacks_Detected": "Known Attacks Detected",
                 "Highest_Score": "Highest Score",
             })
             .sort_values("Alerts", ascending=False)
@@ -486,7 +486,7 @@ def render_model_results(selected_split, model="aaron"):
 
             all_days = range(
                 int(df["time"].min() // 86400),
-                int(df["time"].max() // 84600) + 1,
+                int(df["time"].max() // 86400) + 1,
             )
 
             heatmap = heatmap.reindex(

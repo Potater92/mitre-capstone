@@ -7,16 +7,21 @@ Pipeline:
     1. prepare_data.py
     2. host_activity_counts.py (optional)
     3. Score ARGUS
-    4. Generate ARGUS machine tables
+    4. Generate ARGUS machine tables + export dashboard predictions
     5. Score LYNCEUS
-    6. Generate LYNCEUS machine tables
+    6. Generate LYNCEUS machine tables + export dashboard predictions
     7. Launch dashboard
 
+Dashboard files go to <project>/output (see --dashboard-dir):
+    output/lstm_predictions_{aaron,v4}.csv  and  _summary.json
+    output/machine_{aaron,v4}/  (machine_summary.csv, machine_hourly.csv, run_info.csv)
+--out-dir only holds working files (cleaned CSV, per-model scored events).
+
 Example:
-    python run_pipeline2.py --input data/auth_attack_final2.csv --argus-model analysis/ml/model/supervised_lstm.pt --lynceus-model analysis/ml/model/supervised_lstm_v4.pt --score-from 1123200 --out-dir analysis/ml/export
+    python run_pipeline.py --input data/auth_attack_final.csv --argus-model analysis/ml/model/supervised_lstm.pt --lynceus-model analysis/ml/model/supervised_lstm_v4.pt --score-from 1123200 --out-dir analysis/ml/export
 
 Example with skipped steps:
-    python run_pipeline.py --input data/auth_attack_final2.csv --already-prepared --argus-model analysis/ml/model/supervised_lstm.pt --lynceus-model analysis/ml/model/supervised_lstm_v4.pt --score-from 1123200 --activity data/host_activity_hourly.csv --out-dir analysis/ml/export
+    python run_pipeline.py --input data/auth_attack_final.csv --already-prepared --argus-model analysis/ml/model/supervised_lstm.pt --lynceus-model analysis/ml/model/supervised_lstm_v4.pt --score-from 1123200 --activity data/host_activity_hourly.csv --out-dir analysis/ml/export
 """
 
 import argparse
@@ -67,7 +72,11 @@ def main():
     ap.add_argument("--score-from", type=int, required=True,
                     help="Time (seconds) when scoring starts")
 
-    ap.add_argument("--out-dir", default="results")
+    ap.add_argument("--out-dir", default="results",
+                    help="working files (cleaned CSV, scored events per model)")
+
+    ap.add_argument("--dashboard-dir", default=str(HERE / "output"),
+                    help="folder the dashboard reads (default: <project>/output)")
 
     ap.add_argument("--fpr", type=float, default=1e-3,
                     help="Alert threshold FPR")
@@ -105,9 +114,11 @@ def main():
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
+    dash_dir = Path(args.dashboard_dir)
 
     if not args.dry_run:
         out_dir.mkdir(parents=True, exist_ok=True)
+        dash_dir.mkdir(parents=True, exist_ok=True)
 
     # Validate inputs
     for label, path in [
@@ -167,7 +178,7 @@ def main():
         )
 
     else:
-        activity = "host_activity_hourly.csv"
+        activity = HERE / "data" / "host_activity_hourly.csv"
 
         run_step(
             "2. Host activity counts",
@@ -179,16 +190,24 @@ def main():
             args.dry_run
         )
 
+    if activity is None:
+        print(
+            "\nWarning: no host activity file. The dashboard's machine page needs the functioning "
+            "columns and will fail without it. Pass --activity or let step 2 run."
+        )
+
     # --------------------------------------------------
     # 3-6. Run both models
     # --------------------------------------------------
 
     models = {
-        "aaron": {
+        "Argus": {
+            "key": "aaron",          # name the dashboard uses in file / folder names
             "model": args.argus_model,
             "script": "analysis/ml/score_new_data_features.py"
         },
-        "v4": {
+        "Lynceus": {
+            "key": "v4",
             "model": args.lynceus_model,
             "script": "analysis/ml/score_new_data_v4.py"
         }
@@ -207,6 +226,7 @@ def main():
 
         model = config["model"]
         score_script = config["script"]
+        key = config["key"]
 
         # Score events
         scored = model_out / "scored_events.csv"
@@ -231,7 +251,7 @@ def main():
             "--events", scored,
             "--model", model,
             "--score-from", args.score_from,
-            "--out-dir", model_out,
+            "--out-dir", dash_dir / f"machine_{key}",
             "--baseline-start-hour", args.baseline_start_hour
         ]
 
@@ -242,6 +262,18 @@ def main():
             f"{name}: Machine scores",
             "analysis/ml/machine_scores.py",
             step,
+            args.dry_run
+        )
+
+        # Predictions file + summary the dashboard reads
+        run_step(
+            f"{name}: Export dashboard predictions",
+            "dashboard/export_predictions.py",
+            [
+                "--events", scored,
+                "--name", key,
+                "--output-dir", dash_dir
+            ],
             args.dry_run
         )
 
@@ -260,7 +292,7 @@ def main():
         print("\nDry run only: nothing was executed.")
         return
 
-    print("\nBoth models finished successfully.")
+    print(f"\nBoth models finished successfully. Dashboard files are in {dash_dir}")
 
     dashboard_script = HERE / "dashboard" / "app.py"
 
@@ -279,7 +311,7 @@ def main():
 
     print(subprocess.list2cmdline(cmd), flush=True)
 
-    subprocess.run(cmd, check=True)
+    subprocess.run(cmd)   # no check=True: stopping Streamlit with Ctrl+C is a normal exit
 
 
 if __name__ == "__main__":
