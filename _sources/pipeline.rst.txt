@@ -1,0 +1,38 @@
+Pipeline Overview
+=================
+
+Dashboard
+---------
+
+``dashboard/app.py`` is a Streamlit app that reads the files in ``output/``.
+Launch it with ``streamlit run dashboard/app.py``, or let ``run_pipeline.py`` start it.
+
+.. automodule:: run_pipeline
+   :members:
+
+Data preparation
+----------------
+
+.. automodule:: data.prepare_data
+   :members:
+
+.. automodule:: data.host_activity_counts
+   :members:
+
+Scoring
+-------
+
+.. automodule:: analysis.ml.score_new_data_features
+   :members:
+
+.. automodule:: analysis.ml.score_new_data_v4
+   :members:
+
+.. automodule:: analysis.ml.machine_scores
+   :members:
+
+Dashboard export
+----------------
+
+.. automodule:: dashboard.export_predictions
+   :members:

@@ -1,0 +1,357 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pipeline Overview &mdash; Lateral Eye 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Lateral Eye documentation" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Lateral Eye
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Pipeline Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#dashboard">Dashboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-data.prepare_data">Data preparation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#data.prepare_data.load_redteam"><code class="docutils literal notranslate"><span class="pre">load_redteam()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-analysis.ml.score_new_data_features">Scoring</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#analysis.ml.score_new_data_features.load_model"><code class="docutils literal notranslate"><span class="pre">load_model()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analysis.ml.score_new_data_features.score"><code class="docutils literal notranslate"><span class="pre">score()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analysis.ml.score_new_data_v4.load_model"><code class="docutils literal notranslate"><span class="pre">load_model()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analysis.ml.score_new_data_v4.score"><code class="docutils literal notranslate"><span class="pre">score()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analysis.ml.machine_scores.compromise_tables"><code class="docutils literal notranslate"><span class="pre">compromise_tables()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analysis.ml.machine_scores.functioning_grid"><code class="docutils literal notranslate"><span class="pre">functioning_grid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analysis.ml.machine_scores.load_thresholds"><code class="docutils literal notranslate"><span class="pre">load_thresholds()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analysis.ml.machine_scores.write_csv"><code class="docutils literal notranslate"><span class="pre">write_csv()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#analysis.ml.machine_scores.write_run_info"><code class="docutils literal notranslate"><span class="pre">write_run_info()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#module-dashboard.export_predictions">Dashboard export</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Lateral Eye</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Pipeline Overview</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/pipeline.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="pipeline-overview">
+<h1>Pipeline Overview<a class="headerlink" href="#pipeline-overview" title="Link to this heading"></a></h1>
+<section id="dashboard">
+<h2>Dashboard<a class="headerlink" href="#dashboard" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">dashboard/app.py</span></code> is a Streamlit app that reads the files in <code class="docutils literal notranslate"><span class="pre">output/</span></code>.
+Launch it with <code class="docutils literal notranslate"><span class="pre">streamlit</span> <span class="pre">run</span> <span class="pre">dashboard/app.py</span></code>, or let <code class="docutils literal notranslate"><span class="pre">run_pipeline.py</span></code> start it.</p>
+<p id="module-run_pipeline">Runs the full pipeline: data preparation, scoring, and machine scoring
+for both ARGUS and LYNCEUS, then launches the dashboard.</p>
+<p>Pipeline:</p>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="#module-data.prepare_data" title="data.prepare_data"><code class="xref py py-mod docutils literal notranslate"><span class="pre">data.prepare_data</span></code></a></p></li>
+<li><p><a class="reference internal" href="#module-data.host_activity_counts" title="data.host_activity_counts"><code class="xref py py-mod docutils literal notranslate"><span class="pre">data.host_activity_counts</span></code></a> (optional)</p></li>
+<li><p><a class="reference internal" href="#module-analysis.ml.score_new_data_features" title="analysis.ml.score_new_data_features"><code class="xref py py-mod docutils literal notranslate"><span class="pre">analysis.ml.score_new_data_features</span></code></a> (ARGUS)</p></li>
+<li><p><a class="reference internal" href="#module-analysis.ml.machine_scores" title="analysis.ml.machine_scores"><code class="xref py py-mod docutils literal notranslate"><span class="pre">analysis.ml.machine_scores</span></code></a> and <a class="reference internal" href="#module-dashboard.export_predictions" title="dashboard.export_predictions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dashboard.export_predictions</span></code></a></p></li>
+<li><p><a class="reference internal" href="#module-analysis.ml.score_new_data_v4" title="analysis.ml.score_new_data_v4"><code class="xref py py-mod docutils literal notranslate"><span class="pre">analysis.ml.score_new_data_v4</span></code></a> (LYNCEUS)</p></li>
+<li><p><a class="reference internal" href="#module-analysis.ml.machine_scores" title="analysis.ml.machine_scores"><code class="xref py py-mod docutils literal notranslate"><span class="pre">analysis.ml.machine_scores</span></code></a> and <a class="reference internal" href="#module-dashboard.export_predictions" title="dashboard.export_predictions"><code class="xref py py-mod docutils literal notranslate"><span class="pre">dashboard.export_predictions</span></code></a></p></li>
+<li><p>Launch the dashboard (<code class="docutils literal notranslate"><span class="pre">dashboard/app.py</span></code>)</p></li>
+</ol>
+<p>Dashboard files go to <code class="docutils literal notranslate"><span class="pre">&lt;project&gt;/output</span></code> (see <code class="docutils literal notranslate"><span class="pre">--dashboard-dir</span></code>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">output/lstm_predictions_{aaron,v4}.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">_summary.json</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">output/machine_{aaron,v4}/</span></code> (<code class="docutils literal notranslate"><span class="pre">machine_summary.csv</span></code>,
+<code class="docutils literal notranslate"><span class="pre">machine_hourly.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">run_info.csv</span></code>)</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">--out-dir</span></code> only holds working files (cleaned CSV, per-model scored events).</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">run_pipeline</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="nb">input</span> <span class="n">data</span><span class="o">/</span><span class="n">auth_attack_final</span><span class="o">.</span><span class="n">csv</span> <span class="o">--</span><span class="n">argus</span><span class="o">-</span><span class="n">model</span> <span class="n">analysis</span><span class="o">/</span><span class="n">ml</span><span class="o">/</span><span class="n">model</span><span class="o">/</span><span class="n">supervised_lstm</span><span class="o">.</span><span class="n">pt</span> <span class="o">--</span><span class="n">lynceus</span><span class="o">-</span><span class="n">model</span> <span class="n">analysis</span><span class="o">/</span><span class="n">ml</span><span class="o">/</span><span class="n">model</span><span class="o">/</span><span class="n">supervised_lstm_v4</span><span class="o">.</span><span class="n">pt</span> <span class="o">--</span><span class="n">score</span><span class="o">-</span><span class="kn">from</span><span class="w"> </span><span class="mi">1123200</span> <span class="o">--</span><span class="n">out</span><span class="o">-</span><span class="nb">dir</span> <span class="n">analysis</span><span class="o">/</span><span class="n">ml</span><span class="o">/</span><span class="n">export</span>
+</pre></div>
+</div>
+<p>Example with skipped steps:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">run_pipeline</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="nb">input</span> <span class="n">data</span><span class="o">/</span><span class="n">auth_attack_final</span><span class="o">.</span><span class="n">csv</span> <span class="o">--</span><span class="n">already</span><span class="o">-</span><span class="n">prepared</span> <span class="o">--</span><span class="n">argus</span><span class="o">-</span><span class="n">model</span> <span class="n">analysis</span><span class="o">/</span><span class="n">ml</span><span class="o">/</span><span class="n">model</span><span class="o">/</span><span class="n">supervised_lstm</span><span class="o">.</span><span class="n">pt</span> <span class="o">--</span><span class="n">lynceus</span><span class="o">-</span><span class="n">model</span> <span class="n">analysis</span><span class="o">/</span><span class="n">ml</span><span class="o">/</span><span class="n">model</span><span class="o">/</span><span class="n">supervised_lstm_v4</span><span class="o">.</span><span class="n">pt</span> <span class="o">--</span><span class="n">score</span><span class="o">-</span><span class="kn">from</span><span class="w"> </span><span class="mi">1123200</span> <span class="o">--</span><span class="n">activity</span> <span class="n">data</span><span class="o">/</span><span class="n">host_activity_hourly</span><span class="o">.</span><span class="n">csv</span> <span class="o">--</span><span class="n">out</span><span class="o">-</span><span class="nb">dir</span> <span class="n">analysis</span><span class="o">/</span><span class="n">ml</span><span class="o">/</span><span class="n">export</span>
+</pre></div>
+</div>
+</section>
+<section id="module-data.prepare_data">
+<span id="data-preparation"></span><h2>Data preparation<a class="headerlink" href="#module-data.prepare_data" title="Link to this heading"></a></h2>
+<p>Clean raw authentication data into the CSV that the scoring scripts expect.</p>
+<p>Input: LANL-format auth data, one event per line, comma separated, with no
+header (a header line is skipped if present), optionally gzipped (<code class="docutils literal notranslate"><span class="pre">.gz</span></code>).
+Each line has this format:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">time</span><span class="p">,</span><span class="n">src_user</span><span class="nd">@domain</span><span class="p">,</span><span class="n">dst_user</span><span class="nd">@domain</span><span class="p">,</span><span class="n">src_comp</span><span class="p">,</span><span class="n">dst_comp</span><span class="p">,</span><span class="n">auth_type</span><span class="p">,</span><span class="n">logon_type</span><span class="p">,</span><span class="n">orientation</span><span class="p">,</span><span class="n">outcome</span>
+</pre></div>
+</div>
+<p>What it does (the same filtering used to build the training data):</p>
+<ul class="simple">
+<li><p>Keeps LogOn events only.</p></li>
+<li><p>Drops automated / machine accounts (user names ending in <code class="docutils literal notranslate"><span class="pre">$</span></code>).</p></li>
+<li><p>Optionally keeps a stable hash-sampled subset of users (<code class="docutils literal notranslate"><span class="pre">--sample-percent</span></code>).
+The model was trained on a sample, and some features (e.g. distinct users per
+destination) depend on how many users are present, so scoring with the same
+sampling as training keeps those features comparable.</p></li>
+<li><p>Optionally adds a <code class="docutils literal notranslate"><span class="pre">label</span></code> column from a red team file (<code class="docutils literal notranslate"><span class="pre">--redteam</span></code>) so
+results can be evaluated; without it, <code class="docutils literal notranslate"><span class="pre">label</span></code> is 0 for every row. Red users
+are always kept when <code class="docutils literal notranslate"><span class="pre">--redteam</span></code> is given, exactly as in training.</p></li>
+</ul>
+<p>Output columns: <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">src_user</span></code>, <code class="docutils literal notranslate"><span class="pre">dst_user</span></code>, <code class="docutils literal notranslate"><span class="pre">src_comp</span></code>,
+<code class="docutils literal notranslate"><span class="pre">dst_comp</span></code>, <code class="docutils literal notranslate"><span class="pre">auth_type</span></code>, <code class="docutils literal notranslate"><span class="pre">logon_type</span></code>, <code class="docutils literal notranslate"><span class="pre">orientation</span></code>, <code class="docutils literal notranslate"><span class="pre">outcome</span></code>,
+<code class="docutils literal notranslate"><span class="pre">label</span></code>.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">prepare_data</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="nb">input</span> <span class="n">auth_new</span><span class="o">.</span><span class="n">txt</span><span class="o">.</span><span class="n">gz</span> <span class="o">--</span><span class="n">out</span> <span class="n">auth_clean</span><span class="o">.</span><span class="n">csv</span> <span class="o">--</span><span class="n">sample</span><span class="o">-</span><span class="n">percent</span> <span class="mi">5</span>
+</pre></div>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="data.prepare_data.load_redteam">
+<span class="sig-prename descclassname"><span class="pre">data.prepare_data.</span></span><span class="sig-name descname"><span class="pre">load_redteam</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/data/prepare_data.html#load_redteam"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#data.prepare_data.load_redteam" title="Link to this definition"></a></dt>
+<dd><p>redteam.txt lines: time,user,src_comp,dst_comp</p>
+</dd></dl>
+
+<p id="module-data.host_activity_counts">Stream the full LANL <code class="docutils literal notranslate"><span class="pre">auth.txt.gz</span></code> and keep only hourly per-machine logon counts.</p>
+<p>Nothing is uncompressed to disk and nothing is sampled: every user, including
+machine accounts (names ending in <code class="docutils literal notranslate"><span class="pre">$</span></code>), is counted. The output is a few hundred
+MB at most (usually much smaller), instead of the ~78 GB raw file.</p>
+<p>Output columns:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">hour</span></code>: <code class="docutils literal notranslate"><span class="pre">time</span> <span class="pre">//</span> <span class="pre">3600</span></code> (hours since the start of the dataset)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">machine</span></code>: the machine name</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">role</span></code>: <code class="docutils literal notranslate"><span class="pre">dst</span></code> (logons to the machine) or <code class="docutils literal notranslate"><span class="pre">src</span></code> (logons originating
+from the machine)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">logons</span></code>: number of logons in that hour</p></li>
+</ul>
+<p>Only hours and machines with at least one logon are written. Missing rows mean
+zero, so reindex before using the counts.</p>
+</section>
+<section id="module-analysis.ml.score_new_data_features">
+<span id="scoring"></span><h2>Scoring<a class="headerlink" href="#module-analysis.ml.score_new_data_features" title="Link to this heading"></a></h2>
+<p>Score new authentication data with a saved supervised LSTM bundle.</p>
+<p>Usage:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">score_new_data_features</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">data</span> <span class="o">../../</span><span class="n">data</span><span class="o">/</span><span class="n">auth_attack_final</span><span class="o">.</span><span class="n">csv</span> <span class="o">--</span><span class="n">score</span><span class="o">-</span><span class="kn">from</span><span class="w"> </span><span class="mi">1123200</span> <span class="o">--</span><span class="n">out</span> <span class="n">scored_events_features</span><span class="o">.</span><span class="n">csv</span>
+</pre></div>
+</div>
+<p>The input file and output name can be changed when running this script on its
+own. <code class="docutils literal notranslate"><span class="pre">--score-from</span></code> is the time (in seconds) where the test split starts.</p>
+<p>Input CSV: same format as <code class="docutils literal notranslate"><span class="pre">auth_attack_final.csv</span></code>, i.e. LogOn events only, with
+automated/machine accounts already removed. Required columns: <code class="docutils literal notranslate"><span class="pre">time</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src_user</span></code>, <code class="docutils literal notranslate"><span class="pre">src_comp</span></code>, <code class="docutils literal notranslate"><span class="pre">dst_comp</span></code>, <code class="docutils literal notranslate"><span class="pre">auth_type</span></code>, <code class="docutils literal notranslate"><span class="pre">logon_type</span></code>. A
+<code class="docutils literal notranslate"><span class="pre">label</span></code> column is optional; if present, recall and false alerts are reported
+too. <code class="docutils literal notranslate"><span class="pre">split</span></code> is ignored.</p>
+<p>Include some history before <code class="docutils literal notranslate"><span class="pre">--score-from</span></code> (a few days is plenty). That history
+feeds the per-user features (new destination, events in the last hour, …) and
+the LSTM window, but only events with <code class="docutils literal notranslate"><span class="pre">time</span> <span class="pre">&gt;=</span> <span class="pre">--score-from</span></code> are scored and
+reported.</p>
+<p>Keep this file in the same folder as <code class="docutils literal notranslate"><span class="pre">per_user_lstm_supervised_features.py</span></code>,
+which defines the model and preprocessing and must be the same version used for
+training.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="analysis.ml.score_new_data_features.load_model">
+<span class="sig-prename descclassname"><span class="pre">analysis.ml.score_new_data_features.</span></span><span class="sig-name descname"><span class="pre">load_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/analysis/ml/score_new_data_features.html#load_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#analysis.ml.score_new_data_features.load_model" title="Link to this definition"></a></dt>
+<dd><p>Load the bundle and configure the training module to match what the model was trained with.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analysis.ml.score_new_data_features.score">
+<span class="sig-prename descclassname"><span class="pre">analysis.ml.score_new_data_features.</span></span><span class="sig-name descname"><span class="pre">score</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ckpt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score_from</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/analysis/ml/score_new_data_features.html#score"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#analysis.ml.score_new_data_features.score" title="Link to this definition"></a></dt>
+<dd><p>Return a dataframe of scored events (<code class="docutils literal notranslate"><span class="pre">time</span> <span class="pre">&gt;=</span> <span class="pre">score_from</span></code>) with a <code class="docutils literal notranslate"><span class="pre">score</span></code> column.</p>
+<p>Works with both <code class="docutils literal notranslate"><span class="pre">make_windows</span></code> styles:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">make_windows(df,</span> <span class="pre">vocabs)</span></code>: one sample per row (original version)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">make_windows(df,</span> <span class="pre">vocabs,</span> <span class="pre">target_split)</span></code>: only rows whose <code class="docutils literal notranslate"><span class="pre">split</span></code> equals
+<code class="docutils literal notranslate"><span class="pre">target_split</span></code> (v4)</p></li>
+</ul>
+</dd></dl>
+
+<p id="module-analysis.ml.score_new_data_v4">Score new authentication data with a saved supervised LSTM bundle.</p>
+<p>Usage:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">score_new_data_v4</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">data</span> <span class="o">../../</span><span class="n">data</span><span class="o">/</span><span class="n">auth_attack_final</span><span class="o">.</span><span class="n">csv</span> <span class="o">--</span><span class="n">score</span><span class="o">-</span><span class="kn">from</span><span class="w"> </span><span class="mi">1123200</span> <span class="o">--</span><span class="n">out</span> <span class="n">scored_events_v4</span><span class="o">.</span><span class="n">csv</span>
+</pre></div>
+</div>
+<p>The input file and output name can be changed when running this script on its
+own. <code class="docutils literal notranslate"><span class="pre">--score-from</span></code> is the time (in seconds) where the test split starts.</p>
+<p>Input CSV: same format as <code class="docutils literal notranslate"><span class="pre">auth_attack_final.csv</span></code>, i.e. LogOn events only, with
+automated/machine accounts already removed. Required columns: <code class="docutils literal notranslate"><span class="pre">time</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src_user</span></code>, <code class="docutils literal notranslate"><span class="pre">src_comp</span></code>, <code class="docutils literal notranslate"><span class="pre">dst_comp</span></code>, <code class="docutils literal notranslate"><span class="pre">auth_type</span></code>, <code class="docutils literal notranslate"><span class="pre">logon_type</span></code>. A
+<code class="docutils literal notranslate"><span class="pre">label</span></code> column is optional; if present, recall and false alerts are reported
+too. <code class="docutils literal notranslate"><span class="pre">split</span></code> is ignored.</p>
+<p>Include some history before <code class="docutils literal notranslate"><span class="pre">--score-from</span></code> (a few days is plenty). That history
+feeds the per-user features (new destination, events in the last hour, …) and
+the LSTM window, but only events with <code class="docutils literal notranslate"><span class="pre">time</span> <span class="pre">&gt;=</span> <span class="pre">--score-from</span></code> are scored and
+reported.</p>
+<p>Keep this file in the same folder as <code class="docutils literal notranslate"><span class="pre">per_user_lstm_supervised_v4.py</span></code>, which
+defines the model and preprocessing and must be the same version used for
+training.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="analysis.ml.score_new_data_v4.load_model">
+<span class="sig-prename descclassname"><span class="pre">analysis.ml.score_new_data_v4.</span></span><span class="sig-name descname"><span class="pre">load_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/analysis/ml/score_new_data_v4.html#load_model"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#analysis.ml.score_new_data_v4.load_model" title="Link to this definition"></a></dt>
+<dd><p>Load the bundle and configure the training module to match what the model was trained with.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analysis.ml.score_new_data_v4.score">
+<span class="sig-prename descclassname"><span class="pre">analysis.ml.score_new_data_v4.</span></span><span class="sig-name descname"><span class="pre">score</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ckpt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score_from</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/analysis/ml/score_new_data_v4.html#score"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#analysis.ml.score_new_data_v4.score" title="Link to this definition"></a></dt>
+<dd><p>Return a dataframe of scored events (<code class="docutils literal notranslate"><span class="pre">time</span> <span class="pre">&gt;=</span> <span class="pre">score_from</span></code>) with a <code class="docutils literal notranslate"><span class="pre">score</span></code> column.</p>
+<p>Works with both <code class="docutils literal notranslate"><span class="pre">make_windows</span></code> styles:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">make_windows(df,</span> <span class="pre">vocabs)</span></code>: one sample per row (original version)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">make_windows(df,</span> <span class="pre">vocabs,</span> <span class="pre">target_split)</span></code>: only rows whose <code class="docutils literal notranslate"><span class="pre">split</span></code> equals
+<code class="docutils literal notranslate"><span class="pre">target_split</span></code> (v4)</p></li>
+</ul>
+</dd></dl>
+
+<p id="module-analysis.ml.machine_scores">Turn scored events into machine-level CSV tables for the dashboard.</p>
+<p>How to run:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">machine_scores</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">events</span> <span class="n">scored_events_v4</span><span class="o">.</span><span class="n">csv</span> <span class="o">--</span><span class="n">model</span> <span class="n">model</span><span class="o">/</span><span class="n">supervised_lstm_v4</span><span class="o">.</span><span class="n">pt</span> <span class="o">--</span><span class="n">activity</span> <span class="o">../../</span><span class="n">data</span><span class="o">/</span><span class="n">host_activity_hourly</span><span class="o">.</span><span class="n">csv</span> <span class="o">--</span><span class="n">out</span><span class="o">-</span><span class="nb">dir</span> <span class="n">export</span>
+</pre></div>
+</div>
+<p>Inputs:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--events</span></code>: <code class="docutils literal notranslate"><span class="pre">scored_events.csv</span></code> from <code class="docutils literal notranslate"><span class="pre">score_new_data_features.py</span></code> or
+<code class="docutils literal notranslate"><span class="pre">score_new_data_v4.py</span></code>. Required columns: <code class="docutils literal notranslate"><span class="pre">time</span></code>, <code class="docutils literal notranslate"><span class="pre">src_user</span></code>,
+<code class="docutils literal notranslate"><span class="pre">src_comp</span></code>, <code class="docutils literal notranslate"><span class="pre">dst_comp</span></code>, <code class="docutils literal notranslate"><span class="pre">score</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--model</span></code>: saved PyTorch model bundle, used to read alert thresholds.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--activity</span></code>: optional <code class="docutils literal notranslate"><span class="pre">host_activity_hourly.csv</span></code> from
+<code class="docutils literal notranslate"><span class="pre">host_activity_counts.py</span></code>.</p></li>
+</ul>
+<p>Outputs (in <code class="docutils literal notranslate"><span class="pre">--out-dir</span></code>):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">machine_hourly.csv</span></code>: one row per machine per hour.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">machine_summary.csv</span></code>: one row per machine that had at least one alert.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">run_info.csv</span></code>: thresholds, tier definitions, parameters, time ranges,
+and caveats.</p></li>
+</ul>
+<p>Both confidences are heuristics, not calibrated probabilities:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">compromise_tier</span></code>: 0-3, based on whether the event score is below or above
+the model’s thresholds for 1e-2, 1e-3, and 1e-4 false positive rates.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">p_functioning</span></code>: Poisson lower-tail probability of this machine’s logon
+activity against its own median hour-of-day baseline.</p></li>
+</ul>
+<dl class="py function">
+<dt class="sig sig-object py" id="analysis.ml.machine_scores.compromise_tables">
+<span class="sig-prename descclassname"><span class="pre">analysis.ml.machine_scores.</span></span><span class="sig-name descname"><span class="pre">compromise_tables</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">events</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cuts</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/analysis/ml/machine_scores.html#compromise_tables"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#analysis.ml.machine_scores.compromise_tables" title="Link to this definition"></a></dt>
+<dd><p>Generate hourly and per-machine compromise tables.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analysis.ml.machine_scores.functioning_grid">
+<span class="sig-prename descclassname"><span class="pre">analysis.ml.machine_scores.</span></span><span class="sig-name descname"><span class="pre">functioning_grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">activity_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">machines</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base_h0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score_h0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score_h1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/analysis/ml/machine_scores.html#functioning_grid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#analysis.ml.machine_scores.functioning_grid" title="Link to this definition"></a></dt>
+<dd><p>Generate machine-hour activity and functioning estimates.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analysis.ml.machine_scores.load_thresholds">
+<span class="sig-prename descclassname"><span class="pre">analysis.ml.machine_scores.</span></span><span class="sig-name descname"><span class="pre">load_thresholds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model_path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/analysis/ml/machine_scores.html#load_thresholds"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#analysis.ml.machine_scores.load_thresholds" title="Link to this definition"></a></dt>
+<dd><p>Load alert thresholds from the saved PyTorch model bundle.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analysis.ml.machine_scores.write_csv">
+<span class="sig-prename descclassname"><span class="pre">analysis.ml.machine_scores.</span></span><span class="sig-name descname"><span class="pre">write_csv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/analysis/ml/machine_scores.html#write_csv"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#analysis.ml.machine_scores.write_csv" title="Link to this definition"></a></dt>
+<dd><p>Write a DataFrame to CSV.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="analysis.ml.machine_scores.write_run_info">
+<span class="sig-prename descclassname"><span class="pre">analysis.ml.machine_scores.</span></span><span class="sig-name descname"><span class="pre">write_run_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thresholds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fprs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score_h0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score_h1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/analysis/ml/machine_scores.html#write_run_info"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#analysis.ml.machine_scores.write_run_info" title="Link to this definition"></a></dt>
+<dd><p>Write run metadata as a two-column CSV.</p>
+</dd></dl>
+
+</section>
+<section id="module-dashboard.export_predictions">
+<span id="dashboard-export"></span><h2>Dashboard export<a class="headerlink" href="#module-dashboard.export_predictions" title="Link to this heading"></a></h2>
+<p>Prepare scored events for the Streamlit dashboard (model_results.py).</p>
+<p>This does NOT run any model. score_new_data.py already scored the events; this script validates that file,
+puts the columns in the order the dashboard expects, and writes</p>
+<blockquote>
+<div><p>&lt;output-dir&gt;/lstm_predictions_&lt;name&gt;.csv
+&lt;output-dir&gt;/lstm_predictions_&lt;name&gt;_summary.json   (event totals shown at the top of app.py)</p>
+</div></blockquote>
+<p>Keep EVERY scored event. The dashboard computes its totals, true negatives and the “unflagged” column of
+the behavior heatmap from the full file, so trimming it to alerts only would make those numbers wrong.</p>
+<p class="rubric">Example</p>
+<p>python export_predictions.py –events results/aaron/scored_events.csv –name aaron –output-dir output</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Lateral Eye documentation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Michael Cea-Garcia, Aaron Hoover, Kameela Lawbaugh, Nick Palmgren.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
